@@ -78,7 +78,7 @@ export default function () {
   lockLatency.add(lockRes.timings.duration);
 
   const lockOk = lockRes.status === 200;
-  const isConflict = lockRes.status === 400 || lockRes.status === 409 || lockRes.status === 422;
+  const isConflict = lockRes.status === 409;
   const is5xx = lockRes.status >= 500;
 
   check(lockRes, {

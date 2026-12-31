@@ -18,6 +18,7 @@ const errorRate = new Rate("seatora_error_rate");
 const successfulBookings = new Counter("seatora_successful_bookings");
 const lockConflicts = new Counter("seatora_lock_conflicts");
 const serverErrors = new Counter("seatora_5xx_errors");
+const checkoutErrors = new Counter("seatora_checkout_errors");
 const activeVUs = new Gauge("seatora_active_vus");
 
 // ─── Test Profile: Concert Ticket Drop Surges (50 -> 200 -> 500 -> 800 VUs) ───
@@ -70,7 +71,7 @@ export default function () {
   }
 
   // ── Step 2: Show Availability Fetch (Live Seat Map Browsing) ───────────
-  const showRes = http.get(`${BASE_URL}/api/show/${SHOW_ID}/seats/getSeats`);
+  const showRes = http.get(`${BASE_URL}/api/show/${SHOW_ID}/seats`);
   showFetchLatency.add(showRes.timings.duration);
 
   const showOk = showRes.status === 200;
